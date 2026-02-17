@@ -104,9 +104,40 @@ function convertCelsiusToFahrenheit(){
 convertCelsiusToFahrenheit()
 
 // number 13
+function calculateBMI(weight, height) {
+    const bmi = weight / (height * height);
+
+    if (bmi < 18.5) {
+        return "Underweight";
+    } 
+    else if (bmi >= 18.5 && bmi <= 24.9) {
+        return "Normal weight";
+    } 
+    else if (bmi >= 25 && bmi <= 29.9) {
+        return "Overweight";
+    } 
+    else if (bmi >= 30) {
+        return "Obese";
+    }
+}
+
+console.log(calculateBMI(70, 1.75));
 
 
 // number 14
-function checkseason(){
-    
+function checkSeason(month) {
+    month = month.toLowerCase().trim();
+
+    const autumn = ["september", "october", "november"];
+    const winter = ["december", "january", "february"];
+    const spring = ["march", "april", "may"];
+    const summer = ["june", "july", "august"];
+
+    if (autumn.includes(month)) return "Autumn";
+    if (winter.includes(month)) return "Winter";
+    if (spring.includes(month)) return "Spring";
+    if (summer.includes(month)) return "Summer";
+
+    return "Invalid month";
 }
+console.log(checkSeason("March"));
